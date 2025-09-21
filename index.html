@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag and Drop Vocabulary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+        }
+        .words-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            background-color: #e9e9e9;
+        }
+        .word {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: grab;
+            user-select: none;
+            text-align: center;
+        }
+        .sentence {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        .blank {
+            display: inline-block;
+            width: 120px;
+            height: 30px;
+            border-bottom: 2px solid #007bff;
+            margin: 0 5px;
+            vertical-align: middle;
+            text-align: center;
+            line-height: 30px;
+            background-color: #f0f8ff;
+            border-radius: 4px;
+        }
+        .dropped-word {
+            display: block;
+            background-color: #007bff;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            cursor: move;
+            text-align: center;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kéo và Thả Từ Vựng</h1>
+
+    <div class="words-container" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+
+    <div id="exercise">
+        <div class="sentence" data-correct-word="COLLOQUIAL">Cách nói "chấm gió" là một ví dụ điển hình của ngôn ngữ <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span>.</div>
+        <div class="sentence" data-correct-word="FORTUITOUS">Cuộc gặp gỡ <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> với người bạn cũ đã giúp tôi tìm được việc.</div>
+        <div class="sentence" data-correct-word="ACQUIESCE">Cô ấy đã <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> lời đề nghị của anh ta mặc dù không hoàn toàn đồng ý.</div>
+        <div class="sentence" data-correct-word="CATHARSIS">Việc viết nhật ký là một <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> sau một ngày căng thẳng.</div>
+        <div class="sentence" data-correct-word="ELUCIDATE">Thầy giáo đã <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> những điểm phức tạp trong bài học.</div>
+        <div class="sentence" data-correct-word="EPHEMERAL">Vẻ đẹp của hoa anh đào là một điều <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span>, chỉ tồn tại trong một thời gian ngắn.</div>
+        <div class="sentence" data-correct-word="ALACRITY">Anh ta trả lời câu hỏi với sự <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> đáng kinh ngạc.</div>
+        <div class="sentence" data-correct-word="CREDIBLE">Thông tin từ nguồn này rất <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> và chính xác.</div>
+        <div class="sentence" data-correct-word="AMIABLE">Cô ấy có một tính cách <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> và dễ gần.</div>
+        <div class="sentence" data-correct-word="APPEASE">Để <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> sự giận dữ của khách hàng, công ty đã đưa ra một phiếu giảm giá.</div>
+        <div class="sentence" data-correct-word="AVARICE">Lòng <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> đã khiến anh ta mất đi tất cả bạn bè.</div>
+        <div class="sentence" data-correct-word="BRUSQUE">Câu trả lời <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> của anh ấy khiến cô ấy cảm thấy bị tổn thương.</div>
+        <div class="sentence" data-correct-word="CALLOUS">Anh ta đã đưa ra một quyết định <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> mà không quan tâm đến cảm xúc của người khác.</div>
+        <div class="sentence" data-correct-word="CHAGRIN">Anh ta đã trải qua <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> khi phát hiện mình đã nhầm.</div>
+        <div class="sentence" data-correct-word="EMULATE">Tôi cố gắng <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> tinh thần làm việc chăm chỉ của người thầy.</div>
+        <div class="sentence" data-correct-word="ARCANE">Ngôn ngữ của những lập trình viên chuyên sâu dường như là <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> đối với người ngoài ngành.</div>
+        <div class="sentence" data-correct-word="BRAZEN">Hành vi <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> của anh ta đã gây ra một vụ bê bối lớn.</div>
+        <div class="sentence" data-correct-word="CAJOLE">Cô ấy đã cố gắng <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> anh ta bằng những lời khen ngợi.</div>
+        <div class="sentence" data-correct-word="ABIDE">Tất cả nhân viên đều phải <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> các quy tắc của công ty.</div>
+        <div class="sentence" data-correct-word="ABHOR">Tôi <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span> sự bất công và dối trá.</div>
+        <div class="sentence" data-correct-word="DIRE">Tình hình tài chính của công ty đang ở trong một trạng thái <span class="blank" ondrop="drop(event)" ondragover="allowDrop(event)"></span>.</div>
+    </div>
+    
+    <hr>
+
+    <div class="footer">
+        <p>Kết quả: <span id="score">0/21</span></p>
+    </div>
+</div>
+
+<script>
+    const words = [
+        "COLLOQUIAL", "FORTUITOUS", "ACQUIESCE", "CATHARSIS", "ELUCIDATE", 
+        "EPHEMERAL", "ALACRITY", "CREDIBLE", "AMIABLE", "APPEASE", 
+        "AVARICE", "BRUSQUE", "CALLOUS", "CHAGRIN", "EMULATE", 
+        "ARCANE", "BRAZEN", "CAJOLE", "ABIDE", "ABHOR", "DIRE"
+    ];
+
+    const wordsContainer = document.querySelector('.words-container');
+    const scoreElement = document.getElementById('score');
+    const totalWords = words.length;
+
+    // Shuffle the words for a new order each time
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function createWordElements() {
+        shuffleArray(words).forEach(wordText => {
+            const wordDiv = document.createElement('div');
+            wordDiv.className = 'word';
+            wordDiv.textContent = wordText;
+            wordDiv.setAttribute('draggable', true);
+            wordDiv.id = wordText;
+            wordDiv.addEventListener('dragstart', drag);
+            wordsContainer.appendChild(wordDiv);
+        });
+    }
+
+    function allowDrop(ev) {
+        ev.preventDefault();
+    }
+
+    function drag(ev) {
+        ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function drop(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const draggedElement = document.getElementById(data);
+        const dropTarget = ev.target;
+
+        // Check if the drop target is a blank or another word
+        if (dropTarget.classList.contains('blank')) {
+            // Remove any existing word in the blank
+            if (dropTarget.firstChild) {
+                wordsContainer.appendChild(dropTarget.firstChild);
+            }
+            dropTarget.appendChild(draggedElement);
+        } else if (dropTarget.classList.contains('dropped-word') && dropTarget.parentNode.classList.contains('blank')) {
+            // If dropping on a word already in a blank, swap them
+            const originalBlank = dropTarget.parentNode;
+            wordsContainer.appendChild(draggedElement);
+            originalBlank.appendChild(draggedElement);
+        } else if (dropTarget.classList.contains('words-container')) {
+            // If dropping back into the words container
+            wordsContainer.appendChild(draggedElement);
+        }
+        
+        updateScore();
+    }
+
+    function updateScore() {
+        let correctCount = 0;
+        const sentences = document.querySelectorAll('.sentence');
+        
+        sentences.forEach(sentence => {
+            const blank = sentence.querySelector('.blank');
+            const correctWord = sentence.getAttribute('data-correct-word');
+            
+            if (blank.firstChild && blank.firstChild.textContent === correctWord) {
+                correctCount++;
+                blank.firstChild.style.backgroundColor = 'green';
+            } else if (blank.firstChild) {
+                blank.firstChild.style.backgroundColor = 'red';
+            }
+        });
+
+        scoreElement.textContent = `${correctCount}/${totalWords}`;
+    }
+
+    // Initialize the exercise
+    document.addEventListener('DOMContentLoaded', () => {
+        createWordElements();
+    });
+</script>
+
+</body>
+</html>
